@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Efe Akşahin — Statistics & Data Science</title>
+<meta name="description" content="Personal site of Efe Akşahin — MSc Statistics & Data Science candidate at Leiden University, with a background in Psychology. Research, teaching, and selected projects." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- Reset & base ---------- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --bg: #FAF6EE;
+    --bg-alt: #F2EAD9;
+    --ink: #1B1D2A;
+    --ink-soft: #3C4159;
+    --muted: #6E7188;
+    --coral: #D4573A;
+    --teal: #2D6A6A;
+    --amber: #E4A344;
+    --line: #DFD6C2;
+    --card: #FFFDF7;
+    --shadow: 0 1px 2px rgba(27,29,42,.04), 0 8px 24px rgba(27,29,42,.06);
+    --radius: 14px;
+  }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--coral); text-decoration: none; transition: color .2s; }
+  a:hover { color: var(--teal); }
+
+  /* ---------- Navigation ---------- */
+  nav.top {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250,246,238,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.top .inner {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 28px; max-width: 1100px; margin: 0 auto;
+  }
+  nav.top .logo {
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px;
+    color: var(--ink); letter-spacing: -0.01em;
+  }
+  nav.top .logo span { color: var(--coral); }
+  nav.top ul { display: flex; gap: 26px; list-style: none; }
+  nav.top ul a {
+    color: var(--ink-soft); font-weight: 500; font-size: 14.5px;
+    position: relative; padding: 4px 0;
+  }
+  nav.top ul a::after {
+    content: ''; position: absolute; left: 0; bottom: 0;
+    width: 0; height: 2px; background: var(--coral); transition: width .25s;
+  }
+  nav.top ul a:hover { color: var(--ink); }
+  nav.top ul a:hover::after { width: 100%; }
+  @media (max-width: 640px) { nav.top ul { display: none; } }
+
+  /* ---------- Hero ---------- */
+  header.hero { padding: 100px 0 90px; position: relative; overflow: hidden; }
+  header.hero::before {
+    content: ''; position: absolute; top: -80px; right: -120px;
+    width: 380px; height: 380px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(228,163,68,0.25), transparent 70%);
+    z-index: 0;
+  }
+  header.hero::after {
+    content: ''; position: absolute; bottom: -80px; left: -100px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,106,106,0.18), transparent 70%);
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    color: var(--coral); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before {
+    content: ''; width: 24px; height: 2px; background: var(--coral);
+  }
+  h1.hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(44px, 7vw, 84px);
+    line-height: 1.02;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  h1.hero-title em {
+    font-style: italic;
+    color: var(--coral);
+    font-weight: 500;
+  }
+  .hero-sub {
+    font-size: 20px; max-width: 640px; color: var(--ink-soft);
+    margin-bottom: 36px;
+  }
+  .hero-facts {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px;
+  }
+  .fact {
+    background: var(--card); border: 1px solid var(--line);
+    padding: 8px 14px; border-radius: 100px; font-size: 13.5px;
+    color: var(--ink-soft); font-weight: 500;
+  }
+  .fact strong { color: var(--coral); font-weight: 600; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 100px; font-weight: 600;
+    font-size: 15px; transition: all .2s; cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+  .btn-primary { background: var(--coral); color: #fff; }
+  .btn-primary:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--ink);
+    border-color: var(--ink);
+  }
+  .btn-secondary:hover { background: var(--ink); color: var(--bg); transform: translateY(-2px); }
+
+  /* ---------- Section base ---------- */
+  section { padding: 90px 0; position: relative; }
+  section.alt { background: var(--bg-alt); }
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+    color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .sec-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 600; letter-spacing: -0.02em;
+    margin-bottom: 28px; color: var(--ink);
+  }
+  .sec-title em { font-style: italic; color: var(--coral); font-weight: 500; }
+
+  /* ---------- About ---------- */
+  #about .sec-body {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 800px) { #about .sec-body { grid-template-columns: 1fr; gap: 32px; } }
+  #about p { font-size: 17px; color: var(--ink-soft); margin-bottom: 16px; }
+  #about p strong { color: var(--ink); font-weight: 600; }
+  .quick-list { list-style: none; }
+  .quick-list li {
+    padding: 14px 0; border-bottom: 1px dashed var(--line);
+    display: flex; justify-content: space-between; gap: 16px; font-size: 15px;
+  }
+  .quick-list li:last-child { border-bottom: none; }
+  .quick-list .k { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; flex-shrink: 0; padding-top: 3px; }
+  .quick-list .v { color: var(--ink); text-align: right; font-weight: 500; }
+
+  /* ---------- Featured project ---------- */
+  .featured-project {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 48px; margin-bottom: 40px;
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .featured-project::before {
+    content: 'β₀ + β₁x₁ + β₂x₂ + ε';
+    position: absolute; top: 24px; right: 32px;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    color: var(--coral); opacity: 0.7; font-weight: 500;
+  }
+  @media (max-width: 640px) { .featured-project::before { display: none; } }
+  .featured-project .kind {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .featured-project h3 {
+    font-family: 'Fraunces', serif; font-size: clamp(26px, 3.2vw, 36px);
+    font-weight: 600; letter-spacing: -0.015em; margin-bottom: 14px;
+    line-height: 1.15;
+  }
+  .featured-project .abstract {
+    font-size: 16px; color: var(--ink-soft); margin-bottom: 24px;
+    max-width: 720px;
+  }
+  .featured-project .abstract em { color: var(--coral); font-weight: 500; font-style: normal; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    background: var(--bg-alt); color: var(--ink-soft);
+    padding: 5px 11px; border-radius: 100px; font-weight: 500;
+  }
+  .project-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  .project-links a {
+    font-weight: 600; font-size: 14.5px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .project-links a::after {
+    content: '→'; transition: transform .2s;
+  }
+  .project-links a:hover::after { transform: translateX(3px); }
+
+  /* ---------- Project grid ---------- */
+  .project-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  @media (max-width: 780px) { .project-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 30px; transition: all .25s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow); border-color: var(--coral);
+  }
+  .card .kind {
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+    color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .card h4 {
+    font-family: 'Fraunces', serif; font-size: 22px;
+    font-weight: 600; margin-bottom: 10px; letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .card p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 18px; flex-grow: 1; }
+  .card .tag-row { margin-bottom: 18px; }
+  .card .project-links { margin-top: auto; }
+
+  /* ---------- CV ---------- */
+  .cv-grid {
+    display: grid; grid-template-columns: 280px 1fr; gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .cv-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .cv-side { position: sticky; top: 90px; }
+  .cv-side h5 {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase;
+    margin: 22px 0 10px; font-weight: 500;
+  }
+  .cv-side h5:first-child { margin-top: 0; }
+  .cv-side ul { list-style: none; font-size: 14.5px; color: var(--ink-soft); }
+  .cv-side li { margin-bottom: 6px; }
+  .cv-side .lang-row {
+    display: flex; justify-content: space-between; font-size: 14px;
+    padding: 4px 0;
+  }
+  .cv-side .lang-row span:last-child {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--coral); font-weight: 500;
+  }
+  .cv-entry { margin-bottom: 32px; }
+  .cv-entry .cv-role {
+    font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600;
+    letter-spacing: -0.01em; margin-bottom: 2px;
+  }
+  .cv-entry .cv-org { color: var(--coral); font-weight: 500; font-size: 15px; margin-bottom: 2px; }
+  .cv-entry .cv-date {
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+    color: var(--muted); margin-bottom: 10px; letter-spacing: 0.02em;
+  }
+  .cv-entry ul {
+    list-style: none; padding-left: 0;
+  }
+  .cv-entry ul li {
+    font-size: 15px; color: var(--ink-soft); margin-bottom: 6px;
+    padding-left: 18px; position: relative;
+  }
+  .cv-entry ul li::before {
+    content: '—'; position: absolute; left: 0; color: var(--coral);
+  }
+  .cv-group-title {
+    font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600;
+    letter-spacing: -0.015em; margin-bottom: 22px;
+    padding-bottom: 10px; border-bottom: 2px solid var(--ink);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .cv-group-title .num {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    color: var(--coral); font-weight: 500;
+  }
+
+  /* ---------- Contact ---------- */
+  #contact { text-align: center; padding: 100px 0; }
+  #contact .sec-title { margin-bottom: 20px; }
+  #contact p { font-size: 18px; color: var(--ink-soft); margin-bottom: 32px; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .contact-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 40px 0 50px; border-top: 1px solid var(--line);
+    background: var(--bg-alt);
+  }
+  footer .inner {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+    font-size: 13.5px; color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--coral); }
+
+  /* ---------- Small helpers ---------- */
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .8s cubic-bezier(.2,.6,.2,1), transform .8s cubic-bezier(.2,.6,.2,1);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Print CV cleanly */
+  @media print {
+    nav.top, footer, header.hero, #about, #projects, #contact, .btn, .hero-cta { display: none !important; }
+    body { background: #fff; }
+    .cv-side { position: static; }
+    section { padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="top">
+  <div class="inner">
+    <div class="logo">Efe <span>Akşahin</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">Leiden · Netherlands</div>
+    <h1 class="hero-title">
+      A psychologist<br>
+      turned <em>statistician.</em>
+    </h1>
+    <p class="hero-sub">
+      MSc Statistics &amp; Data Science candidate at Leiden University, with a
+      background in Psychology. I build simulation studies, teach applied
+      statistics, and care about transparent, reproducible research.
+    </p>
+    <div class="hero-facts">
+      <div class="fact"><strong>MSc</strong>&nbsp;Statistics &amp; Data Science · Leiden</div>
+      <div class="fact"><strong>BSc</strong>&nbsp;Psychology · Leiden (GPA 7.4)</div>
+      <div class="fact"><strong>Current GPA</strong>&nbsp;8.25 / 10</div>
+      <div class="fact">R · Python · LaTeX</div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">See my work</a>
+      <a class="btn btn-secondary" href="assets/Efe_Aksahin_CV.pdf" download>Download CV (PDF)</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="alt">
+  <div class="container">
+    <div class="sec-label">01 · About</div>
+    <h2 class="sec-title">About.</h2>
+    <div class="sec-body">
+      <div>
+        <p>
+          I started in <strong>Psychology</strong> at Leiden University and
+          found that the part of the degree I kept coming back to was the
+          <strong>methodology</strong> — how studies are designed, how models
+          behave, and what makes research trustworthy. My BSc thesis was a
+          Monte Carlo simulation on how multiple regression holds up when its
+          assumptions are violated.
+        </p>
+        <p>
+          That interest led me to the <strong>MSc in Statistics &amp; Data
+          Science</strong>, where I'm currently taking Statistical Learning,
+          Causal Inference, Computational Statistics and Extensions of Mixed
+          Models. Alongside the degree I <strong>teach R practicals</strong>
+          to bachelor's students, and work as a <strong>research
+          assistant</strong> on a methodological review of Single-Case
+          Experimental Designs.
+        </p>
+        <p>
+          I'm comfortable working with messy data, I take reproducibility
+          seriously, and I've had enough teaching practice to explain
+          statistics to non-specialists without losing either of us.
+        </p>
+      </div>
+      <div>
+        <ul class="quick-list">
+          <li><span class="k">Based in</span><span class="v">Leiden, NL</span></li>
+          <li><span class="k">Currently</span><span class="v">MSc Stats &amp; DS, Leiden</span></li>
+          <li><span class="k">Focus</span><span class="v">Simulation · Causal Inference</span></li>
+          <li><span class="k">Teaching</span><span class="v">Multivariate Data Analysis (R)</span></li>
+          <li><span class="k">Languages</span><span class="v">TR · DE · EN · NL</span></li>
+          <li><span class="k">Open to</span><span class="v">Industry &amp; government roles</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-label">02 · Projects</div>
+    <h2 class="sec-title">Projects I worked on<br>during <em>school</em>.</h2>
+
+    <!-- Featured: BSc Thesis -->
+    <article class="featured-project">
+      <div class="kind">Featured · BSc Thesis</div>
+      <h3>Assumption Violations in Multiple Regression Analysis</h3>
+      <p class="abstract">
+        Using a Monte Carlo simulation design, I systematically violated three
+        core MRA assumptions — normality of residuals, zero mean of residuals,
+        and independence from covariates — to map the resulting bias.
+        <em>Surprising finding:</em> predictor coefficients stay remarkably
+        stable under these violations, while intercepts and standard errors
+        take the hit. The study makes the case for stricter assumption checks
+        and more transparent reporting in behavioural science research.
+      </p>
+      <div class="tag-row">
+        <span class="tag">R</span>
+        <span class="tag">Monte Carlo</span>
+        <span class="tag">Simulation</span>
+        <span class="tag">Regression diagnostics</span>
+        <span class="tag">Methodology</span>
+      </div>
+      <div class="project-links">
+        <a href="assets/BSc_Thesis_Assumption_Violations_MRA.pdf" target="_blank">Read the thesis (PDF)</a>
+        <a href="assets/MRA_Assumption_Exploration.pdf" target="_blank">Follow-up RMarkdown study</a>
+      </div>
+    </article>
+
+    <!-- Grid of other projects -->
+    <div class="project-grid">
+
+      <div class="card">
+        <div class="kind">Research · Co-author (in progress)</div>
+        <h4>Randomization in Multiple Baseline Designs</h4>
+        <p>
+          Methodological review with Dr. Anja van der Voort on transparency in
+          Single-Case Experimental Designs. I coded and structured data from
+          100+ empirical papers, built the analysis-ready dataset, and
+          contributed to the paper in development.
+        </p>
+        <div class="tag-row">
+          <span class="tag">SCED</span>
+          <span class="tag">Randomization tests</span>
+          <span class="tag">R</span>
+          <span class="tag">Systematic review</span>
+        </div>
+        <div class="project-links">
+          <a href="assets/BSc_Thesis_Assumption_Violations_MRA.pdf" target="_blank" style="color: var(--muted); pointer-events:none;">Project in progress</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kind">MSc · Extended Mixed Models</div>
+        <h4>Longitudinal Analysis Group Project</h4>
+        <p>
+          Fitted and compared linear mixed-effects and generalised
+          linear mixed-effects models on a longitudinal dataset, covering
+          random intercept/slope structures, model comparison, and
+          interpretation for applied researchers.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Mixed models</span>
+          <span class="tag">Longitudinal</span>
+          <span class="tag">R</span>
+        </div>
+        <div class="project-links">
+          <a href="assets/EMLM_Group_Project.pdf" target="_blank">View project (PDF)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kind">MSc · Causal Inference</div>
+        <h4>Causal Inference Group Project</h4>
+        <p>
+          Estimating causal effects from observational data on childhood
+          obesity outcomes, applying propensity-score methods and
+          sensitivity analysis to non-experimental data.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Causal inference</span>
+          <span class="tag">Propensity scores</span>
+          <span class="tag">R</span>
+        </div>
+        <div class="project-links">
+          <a href="assets/Causal_Inference_Project.pdf" target="_blank">View project (PDF)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kind">MSc · Statistical Learning</div>
+        <h4>Statistical Learning Assignment</h4>
+        <p>
+          Applied supervised-learning techniques — classification,
+          regression, regularisation and cross-validation — following the
+          ISLR curriculum. Walk-through of model selection and evaluation
+          on a structured dataset.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Supervised learning</span>
+          <span class="tag">Cross-validation</span>
+          <span class="tag">R</span>
+        </div>
+        <div class="project-links">
+          <a href="assets/Statistical_Learning_Assignment.pdf" target="_blank">View assignment (PDF)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kind">Coding · Python</div>
+        <h4>Trade Deficit by Country</h4>
+        <p>
+          A small data-cleaning and visualisation exercise in Python:
+          merging trade data across countries and producing summary
+          charts of bilateral trade imbalances.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">pandas</span>
+          <span class="tag">Data viz</span>
+        </div>
+        <div class="project-links">
+          <a href="assets/TradeDeficit_by_Country.py" target="_blank">View source (.py)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kind">Coding · R / Shiny</div>
+        <h4>Budget Planner Shiny App</h4>
+        <p>
+          A tiny personal Shiny app for budgeting — quick interactive
+          tool I built over the holidays to keep R &amp; Shiny skills
+          sharp between semesters.
+        </p>
+        <div class="tag-row">
+          <span class="tag">R</span>
+          <span class="tag">Shiny</span>
+          <span class="tag">Personal</span>
+        </div>
+        <div class="project-links">
+          <a href="assets/BudgetPlanner_app.R" target="_blank">View source (.R)</a>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="margin-top: 40px; font-size: 15px; color: var(--muted); text-align: center;">
+      More coursework and code on
+      <a href="https://github.com/Efeaksahin" target="_blank" rel="noopener">GitHub →</a>
+    </p>
+
+  </div>
+</section>
+
+<!-- ===== CV ===== -->
+<section id="cv" class="alt">
+  <div class="container">
+    <div class="sec-label">03 · Curriculum Vitae</div>
+    <h2 class="sec-title"><em>CV</em>.</h2>
+    <p style="font-size:16px; color: var(--ink-soft); margin-bottom: 36px; max-width: 680px;">
+      <a href="assets/Efe_Aksahin_CV.pdf" download><strong>Download the PDF version →</strong></a>
+    </p>
+
+    <div class="cv-grid">
+      <!-- Side -->
+      <aside class="cv-side">
+        <h5>Contact</h5>
+        <ul>
+          <li>efeaksahin@gmail.com</li>
+          <li>+31 6 38 02 71 09</li>
+          <li>Leiden, Netherlands</li>
+        </ul>
+
+        <h5>Online</h5>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/efeaksahin/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/Efeaksahin" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+
+        <h5>Programming</h5>
+        <ul>
+          <li>R — advanced (tidyverse, ggplot2, Shiny, RMarkdown, data.table)</li>
+          <li>Python — pandas, numpy, matplotlib</li>
+          <li>LaTeX</li>
+        </ul>
+
+        <h5>Methods</h5>
+        <ul>
+          <li>Simulation studies · Monte Carlo</li>
+          <li>Regression &amp; mixed models</li>
+          <li>Causal inference · propensity scores</li>
+          <li>Supervised learning · cross-validation</li>
+          <li>Bayesian methods · survival analysis</li>
+          <li>Randomization tests · SCED / MBD</li>
+          <li>Systematic literature review</li>
+        </ul>
+
+        <h5>Tools</h5>
+        <ul>
+          <li>RStudio · SPSS · Excel</li>
+          <li>Notion · Zotero</li>
+          <li>PsycINFO · PubMed</li>
+        </ul>
+
+        <h5>Languages</h5>
+        <div class="lang-row"><span>Turkish</span><span>Native</span></div>
+        <div class="lang-row"><span>German</span><span>C1</span></div>
+        <div class="lang-row"><span>English</span><span>C1</span></div>
+        <div class="lang-row"><span>Dutch</span><span>A2</span></div>
+      </aside>
+
+      <!-- Main -->
+      <div class="cv-main">
+
+        <h3 class="cv-group-title"><span class="num">I.</span> Education</h3>
+
+        <div class="cv-entry">
+          <div class="cv-role">MSc Statistics &amp; Data Science</div>
+          <div class="cv-org">Leiden University</div>
+          <div class="cv-date">Sep 2025 — Present · Current GPA 8.25 / 10</div>
+          <ul>
+            <li>Coursework: Statistical Learning, Causal Inference, Computational Statistics, Extensions of Mixed Models, Essentials for Data Science, Survey Methodology.</li>
+            <li>Research focus: simulation-based methodology, transparent reporting, applied regression.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-role">BSc Psychology — Methodology &amp; Statistics specialization</div>
+          <div class="cv-org">Leiden University</div>
+          <div class="cv-date">Sep 2021 — Aug 2024 · GPA 7.4 / 10</div>
+          <ul>
+            <li>Thesis: <em>Assumption Violations in Multiple Regression Analysis</em> — Monte Carlo simulation study on the robustness of MRA under normality, zero-mean and independence violations.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-role">International Baccalaureate Diploma</div>
+          <div class="cv-org">Istanbul · Mathematics HL (calculus)</div>
+          <div class="cv-date">Graduated 2020</div>
+        </div>
+
+        <h3 class="cv-group-title"><span class="num">II.</span> Experience</h3>
+
+        <div class="cv-entry">
+          <div class="cv-role">Practicals Teacher — Multivariate Data Analysis (R)</div>
+          <div class="cv-org">Leiden University · BSc Psychology</div>
+          <div class="cv-date">Sep 2025 — Present</div>
+          <ul>
+            <li>Guiding bachelor's students through applied data analysis in R: linear models, assumption checks, statistical reporting.</li>
+            <li>Translating technical material for a non-statistician audience — a skill sharpened every week in class.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-role">Teaching Assistant — Small Sample Size Approaches in Intervention Designs</div>
+          <div class="cv-org">Leiden University</div>
+          <div class="cv-date">Mar 2025 — May 2025</div>
+          <ul>
+            <li>Prepared and delivered lectures on randomization in Single-Case Experimental Designs.</li>
+            <li>Graded assessments and provided written feedback to students.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-role">Research Assistant — Methodology &amp; Statistics Group</div>
+          <div class="cv-org">Leiden University · Child &amp; Education Studies</div>
+          <div class="cv-date">Feb 2024 — Oct 2025</div>
+          <ul>
+            <li>Systematic literature review on transparency in Single-Case Experimental Designs (SCEDs), focused on randomized Multiple Baseline Designs.</li>
+            <li>Collected, coded and analysed data from 100+ empirical papers using PsycINFO, PubMed, Notion.</li>
+            <li>Built analysis-ready datasets from unstructured sources; collaborated with Dr. Anja van der Voort on data organization, quality checks, and reporting.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-role">Statistical Consultant — Student Intern</div>
+          <div class="cv-org">Leiden University · Methodology &amp; Statistics Group</div>
+          <div class="cv-date">Mar 2023 — Jul 2023</div>
+          <ul>
+            <li>Evaluated R packages and Shiny apps implementing randomization tests for Multiple Baseline Designs.</li>
+            <li>Wrote user-friendly technical guides translating statistical tools into accessible documentation for applied researchers.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-role">Secretary / Intern</div>
+          <div class="cv-org">Güneş Çocuk Psychology Clinic, Istanbul</div>
+          <div class="cv-date">Nov 2020 — Apr 2021</div>
+          <ul>
+            <li>Translated research papers and clinical documents into English for publication.</li>
+            <li>Attended therapy sessions to gain practical exposure to child &amp; adolescent psychology.</li>
+          </ul>
+        </div>
+
+        <h3 class="cv-group-title"><span class="num">III.</span> Voluntary Work</h3>
+
+        <div class="cv-entry">
+          <div class="cv-role">Student Guide — "Settling in the Netherlands"</div>
+          <div class="cv-org">Leiden University Student Support</div>
+          <div class="cv-date">Oct — Dec 2023</div>
+          <ul>
+            <li>Guided six international students through practical and social integration; provided peer support on wellbeing and adjustment.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-role">Awareness Event Co-organizer — Visual Impairment</div>
+          <div class="cv-org">With TURGED, the Turkish Visually Impaired Association</div>
+          <div class="cv-date">Jun 2019</div>
+          <ul>
+            <li>Co-organized a blindfolded football match between my high school and TURGED athletes to raise awareness about life with visual impairment in Turkey.</li>
+          </ul>
+        </div>
+
+        <h3 class="cv-group-title"><span class="num">IV.</span> References</h3>
+
+        <div class="cv-entry">
+          <div class="cv-role">Dr. Anja van der Voort</div>
+          <div class="cv-org">Assistant Professor · Leiden University · Child &amp; Education Studies</div>
+          <div class="cv-date">avoort@fsw.leidenuniv.nl</div>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-role">Dr. Ethan McCormick</div>
+          <div class="cv-org">Assistant Professor · University of Delaware</div>
+          <div class="cv-date">emccorm@udel.edu</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-label">04 · Contact</div>
+    <h2 class="sec-title">Contact.</h2>
+    <p>
+      I'm looking for data-science and research roles in industry and
+      government, based in the Netherlands or remote. For inquiries, use
+      any of the options below.
+    </p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:efeaksahin@gmail.com">Email me</a>
+      <a class="btn btn-secondary" href="https://www.linkedin.com/in/efeaksahin/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-secondary" href="https://github.com/Efeaksahin" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container inner">
+    <div>© 2026 Efe Akşahin · Leiden</div>
+    <div>Last updated April 2026</div>
+  </div>
+</footer>
+
+<script>
+  // Small scroll-reveal for .reveal elements
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('section, .featured-project, .card').forEach(el => {
+    el.classList.add('reveal'); obs.observe(el);
+  });
+</script>
+</body>
+</html>
